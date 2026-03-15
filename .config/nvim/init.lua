@@ -26,11 +26,8 @@ require("lazy").setup("plugins.opts", {
     performance = {
         rtp = {
             disabled_plugins = {
-                "gzip",
-                "tarPlugin",
                 "tohtml",
                 "tutor",
-                "zipPlugin",
             },
         },
     },

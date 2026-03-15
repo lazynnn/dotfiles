@@ -51,14 +51,19 @@ return {
         "mason-org/mason.nvim",
         "mason-org/mason-lspconfig.nvim",
         "hrsh7th/cmp-nvim-lsp",
-        { "folke/neodev.nvim", opts = {} },
+        {
+            "folke/lazydev.nvim",
+            ft = "lua",
+            opts = {
+                library = {
+                    { path = "luvit-meta/library", words = { "vim%.uv" } },
+                },
+            },
+        },
+        { "Bilal2453/luvit-meta", lazy = true }, -- optional `vim.uv` typings
     },
     config = function()
-        local capabilities = vim.lsp.protocol.make_client_capabilities()
-        local ok, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
-        if ok then
-            capabilities = cmp_nvim_lsp.default_capabilities()
-        end
+        local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
         -- Python: Ruff (formatting/linting)
         vim.lsp.config.ruff = {
