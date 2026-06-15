@@ -102,6 +102,11 @@ return {
         end,
     },
     {
+        "MeanderingProgrammer/render-markdown.nvim",
+        dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+        opts = {},
+    },
+    {
         "rcarriga/nvim-notify",
         event = "VeryLazy",
         config = function()
