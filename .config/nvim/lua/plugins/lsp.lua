@@ -3,14 +3,6 @@
 
 local border = "rounded"
 
--- Configure LSP floating window borders
-vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
-    vim.lsp.handlers.hover, { border = border }
-)
-vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(
-    vim.lsp.handlers.signature_help, { border = border }
-)
-
 vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("UserLspConfig", {}),
     callback = function(ev)
@@ -19,9 +11,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
         keymap("n", "gD", vim.lsp.buf.declaration, vim.tbl_extend("force", opts, { desc = "Go to Declaration" }))
         keymap("n", "gd", vim.lsp.buf.definition, vim.tbl_extend("force", opts, { desc = "Go to Definition" }))
-        keymap("n", "K", vim.lsp.buf.hover, vim.tbl_extend("force", opts, { desc = "Hover Documentation" }))
+        keymap("n", "K", function() vim.lsp.buf.hover({ border = border }) end, vim.tbl_extend("force", opts, { desc = "Hover Documentation" }))
         keymap("n", "gi", vim.lsp.buf.implementation, vim.tbl_extend("force", opts, { desc = "Go to Implementation" }))
-        keymap("n", "<leader>sh", vim.lsp.buf.signature_help, vim.tbl_extend("force", opts, { desc = "Signature Help" }))
+        keymap("n", "<leader>sh", function() vim.lsp.buf.signature_help({ border = border }) end, vim.tbl_extend("force", opts, { desc = "Signature Help" }))
         keymap("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, vim.tbl_extend("force", opts, { desc = "Add Workspace Folder" }))
         keymap("n", "<leader>wr", vim.lsp.buf.remove_workspace_folder, vim.tbl_extend("force", opts, { desc = "Remove Workspace Folder" }))
         keymap("n", "<leader>wl", function()
@@ -38,7 +30,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         end, vim.tbl_extend("force", opts, { desc = "Format Buffer" }))
 
         local client = vim.lsp.get_client_by_id(ev.data.client_id)
-        if client and client.supports_method("textDocument/inlayHint") then
+        if client and client:supports_method("textDocument/inlayHint") then
             vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
         end
     end,

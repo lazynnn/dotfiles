@@ -33,5 +33,5 @@ vim.diagnostic.config {
     virtual_text = false,
     virtual_lines = true,
 
-    jump = { float = true },
+    jump = { on_jump = function() vim.diagnostic.open_float() end },
 }
