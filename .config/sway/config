@@ -40,7 +40,7 @@ set $term kitty
 # Your preferred application launcher
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
-set $menu wmenu-run
+set $menu tofi-run -c ~/.config/tofi/config | xargs swaymsg exec --
 
 ### Input configuration
 #

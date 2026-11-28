@@ -1,38 +1,37 @@
--- Formatting and linting with none-ls (null-ls fork)
+-- Formatting with conform.nvim (replaces none-ls.nvim)
 
 return {
-    "nvimtools/none-ls.nvim",
-    event = { "BufReadPre", "BufNewFile" },
-    dependencies = {
-        "nvim-lua/plenary.nvim",
-    },
-    config = function()
-        local null_ls = require("null-ls")
-
-        null_ls.setup({
-            sources = {
-                null_ls.builtins.formatting.shfmt.with({
-                    extra_args = { "-i", "4", "-ci" },
-                }),
-                null_ls.builtins.formatting.stylua.with({
-                    extra_args = { "--indent-type", "Spaces", "--indent-width", "4" },
-                }),
-                null_ls.builtins.formatting.prettier.with({
-                    filetypes = {
-                        "javascript",
-                        "javascriptreact",
-                        "typescript",
-                        "typescriptreact",
-                        "vue",
-                        "css",
-                        "scss",
-                        "html",
-                        "json",
-                        "yaml",
-                        "markdown",
-                    },
-                }),
+    "stevearc/conform.nvim",
+    event = { "BufWritePre" },
+    cmd = { "ConformInfo" },
+    opts = {
+        formatters_by_ft = {
+            sh = { "shfmt" },
+            bash = { "shfmt" },
+            lua = { "stylua" },
+            javascript = { "prettier" },
+            javascriptreact = { "prettier" },
+            typescript = { "prettier" },
+            typescriptreact = { "prettier" },
+            svelte = { "prettier" },
+            vue = { "prettier" },
+            css = { "prettier" },
+            scss = { "prettier" },
+            html = { "prettier" },
+            json = { "prettier" },
+            yaml = { "prettier" },
+            markdown = { "prettier" },
+        },
+        formatters = {
+            shfmt = {
+                prepend_args = { "-i", "4", "-ci" },
             },
-        })
-    end,
+            stylua = {
+                prepend_args = { "--indent-type", "Spaces", "--indent-width", "4" },
+            },
+        },
+        default_format_opts = {
+            lsp_format = "fallback",
+        },
+    },
 }

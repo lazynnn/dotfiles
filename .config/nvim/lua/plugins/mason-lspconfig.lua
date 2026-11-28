@@ -11,7 +11,6 @@ return {
         ensure_installed = {
             "ruff",
             "pyright",
-            "jdtls",
             "ts_ls",
             "svelte",
             "tailwindcss",

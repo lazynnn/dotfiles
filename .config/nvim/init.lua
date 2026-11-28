@@ -18,8 +18,8 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Load plugins from lua/plugins/opts.lua
-require("lazy").setup("plugins.opts", {
+-- Load plugins from lua/plugins/
+require("lazy").setup("plugins", {
     rocks = {
         hererocks = false,
     },

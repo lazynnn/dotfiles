@@ -36,6 +36,15 @@ return {
     {
         "akinsho/bufferline.nvim",
         branch = "main",
+        event = "VeryLazy",
+        keys = {
+            { "<C-p>", "<cmd>BufferLinePick<CR>", mode = { "n", "v", "i" }, desc = "Pick Buffer" },
+            { "<C-o>", "<cmd>BufferLinePickClose<CR>", mode = { "n", "v", "i" }, desc = "Pick & Close Buffer" },
+            { "<leader>bc", "<cmd>BufferLinePickClose<CR>", desc = "Close Buffer" },
+            { "<leader>bP", "<cmd>BufferLineTogglePin<CR>", desc = "Pin/Unpin Buffer" },
+            { "<leader>bD", "<cmd>BufferLineSortByDirectory<CR>", desc = "Sort by Directory" },
+            { "<leader>bL", "<cmd>BufferLineSortByExtension<CR>", desc = "Sort by Extension" },
+        },
         dependencies = { "nvim-tree/nvim-web-devicons" },
         config = function()
             vim.opt.termguicolors = true
@@ -52,7 +61,7 @@ return {
                     },
                     diagnostics = "nvim_lsp",
                     diagnostics_indicator = function(count, level)
-                        local icon = level:match("error") and " " or " "
+                        local icon = level:match("error") and " " or " "
                         return " " .. icon .. count
                     end,
                 },
@@ -66,7 +75,7 @@ return {
         dependencies = { "nvim-tree/nvim-web-devicons" },
         config = function()
             require("nvim-tree").setup({
-                hijack_netrw = false,
+                hijack_netrw = true,
                 sort_by = "case_sensitive",
                 view = {
                     width = 30,

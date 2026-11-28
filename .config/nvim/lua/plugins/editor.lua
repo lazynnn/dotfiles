@@ -8,6 +8,12 @@ return {
     {
         "akinsho/toggleterm.nvim",
         branch = "main",
+        keys = {
+            { "<C-t>", "<cmd>ToggleTerm<CR>", mode = { "n", "v", "i" }, desc = "Toggle Terminal" },
+            { "<leader>th", "<cmd>ToggleTerm direction=horizontal<CR>", desc = "Terminal Horizontal" },
+            { "<leader>tv", "<cmd>ToggleTerm direction=vertical<CR>", desc = "Terminal Vertical" },
+            { "<leader>tf", "<cmd>ToggleTerm direction=float<CR>", desc = "Terminal Float" },
+        },
         config = function()
             require("toggleterm").setup({
                 direction = "horizontal",
@@ -102,22 +108,18 @@ return {
         end,
     },
     {
-        "ggandor/leap.nvim",
-        url = "https://codeberg.org/andyg/leap.nvim",
-        event = "VeryLazy",
-        keys = {
-            { "s", "<Plug>(leap-forward)", mode = { "n", "x", "o" }, desc = "Leap Forward" },
-            { "S", "<Plug>(leap-backward)", mode = { "n", "x", "o" }, desc = "Leap Backward" },
-            { "gs", "<Plug>(leap-from-window)", mode = { "n", "x", "o" }, desc = "Leap from Window" },
-        },
-        config = function()
-            require("leap").setup({})
-        end,
-    },
-    {
         "nvim-telescope/telescope.nvim",
         branch = "0.1.x",
         cmd = "Telescope",
+        keys = {
+            { "<leader>ff", function() require("telescope.builtin").find_files() end, desc = "Find Files" },
+            { "<leader>fg", function() require("telescope.builtin").live_grep() end, desc = "Live Grep" },
+            { "<leader>fb", function() require("telescope.builtin").buffers() end, desc = "Find Buffers" },
+            { "<leader>fh", function() require("telescope.builtin").help_tags() end, desc = "Help Tags" },
+            { "<leader>fo", function() require("telescope.builtin").oldfiles() end, desc = "Recent Files" },
+            { "<leader>fw", function() require("telescope.builtin").grep_string() end, desc = "Find Word Under Cursor" },
+            { "<leader>fd", function() require("telescope.builtin").diagnostics() end, desc = "Find Diagnostics" },
+        },
         dependencies = {
             "nvim-lua/plenary.nvim",
             {
@@ -130,7 +132,6 @@ return {
         },
         config = function()
             local telescope = require("telescope")
-            local builtin = require("telescope.builtin")
 
             telescope.setup({
                 defaults = {
@@ -144,14 +145,6 @@ return {
             })
 
             pcall(telescope.load_extension, "fzf")
-
-            vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Find Files" })
-            vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Live Grep" })
-            vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Find Buffers" })
-            vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Help Tags" })
-            vim.keymap.set("n", "<leader>fo", builtin.oldfiles, { desc = "Recent Files" })
-            vim.keymap.set("n", "<leader>fw", builtin.grep_string, { desc = "Find Word Under Cursor" })
-            vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { desc = "Find Diagnostics" })
         end,
     },
 }

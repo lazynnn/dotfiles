@@ -23,27 +23,10 @@ keymap("n", "<leader>bp", ":bprevious<CR>", vim.tbl_extend("force", opts, { desc
 keymap("n", "<leader>bd", ":bdelete<CR>", vim.tbl_extend("force", opts, { desc = "Delete Buffer" }))
 keymap("n", "<leader>bl", ":buffers<CR>", vim.tbl_extend("force", opts, { desc = "List Buffers" }))
 
--- Terminal (toggleterm)
-keymap({ "n", "v", "i" }, "<C-t>", "<cmd>ToggleTerm<CR>", { desc = "Toggle Terminal" })
-keymap("n", "<leader>th", "<cmd>ToggleTerm direction=horizontal<CR>", vim.tbl_extend("force", opts, { desc = "Terminal Horizontal" }))
-keymap("n", "<leader>tv", "<cmd>ToggleTerm direction=vertical<CR>", vim.tbl_extend("force", opts, { desc = "Terminal Vertical" }))
-keymap("n", "<leader>tf", "<cmd>ToggleTerm direction=float<CR>", vim.tbl_extend("force", opts, { desc = "Terminal Float" }))
-
--- Bufferline
-keymap({ "n", "v", "i" }, "<C-p>", "<cmd>BufferLinePick<CR>", { desc = "Pick Buffer" })
-keymap({ "n", "v", "i" }, "<C-o>", "<cmd>BufferLinePickClose<CR>", { desc = "Pick & Close Buffer" })
-keymap("n", "<leader>bc", "<cmd>BufferLinePickClose<CR>", vim.tbl_extend("force", opts, { desc = "Close Buffer" }))
-keymap("n", "<leader>bP", "<cmd>BufferLineTogglePin<CR>", vim.tbl_extend("force", opts, { desc = "Pin/Unpin Buffer" }))
-keymap("n", "<leader>bD", "<cmd>BufferLineSortByDirectory<CR>", vim.tbl_extend("force", opts, { desc = "Sort by Directory" }))
-keymap("n", "<leader>bL", "<cmd>BufferLineSortByExtension<CR>", vim.tbl_extend("force", opts, { desc = "Sort by Extension" }))
-
 -- Formatting
 keymap({ "n", "v", "i" }, "<C-M-l>", function()
-    vim.lsp.buf.format({ async = true })
+    require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format Buffer" })
-keymap("n", "<leader>fm", function()
-    vim.lsp.buf.format({ async = true })
-end, vim.tbl_extend("force", opts, { desc = "Format Buffer" }))
 
 -- Search and replace
 keymap("n", "<leader>sr", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], vim.tbl_extend("force", opts, { desc = "Search & Replace Word" }))

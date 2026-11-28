@@ -25,9 +25,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
         keymap("n", "gr", function()
             vim.lsp.buf.references(nil, { includeDeclaration = false })
         end, vim.tbl_extend("force", opts, { desc = "Find References" }))
-        keymap("n", "<leader>f", function()
-            vim.lsp.buf.format({ async = true })
-        end, vim.tbl_extend("force", opts, { desc = "Format Buffer" }))
 
         local client = vim.lsp.get_client_by_id(ev.data.client_id)
         if client and client:supports_method("textDocument/inlayHint") then
@@ -148,5 +145,11 @@ return {
         -- HTML
         vim.lsp.config.html = { capabilities = capabilities }
         vim.lsp.enable("html")
+
+        -- Java: lightweight jdtls (only when java is installed; install via :MasonInstall jdtls)
+        if vim.fn.executable("java") == 1 then
+            vim.lsp.config.jdtls = { capabilities = capabilities }
+            vim.lsp.enable("jdtls")
+        end
     end,
 }
