@@ -10,7 +10,7 @@ return {
     opts = {
         ensure_installed = {
             "ruff",
-            "pyright",
+            "basedpyright",
             "ts_ls",
             "svelte",
             "tailwindcss",

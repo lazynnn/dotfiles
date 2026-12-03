@@ -23,10 +23,16 @@ keymap("n", "<leader>bp", ":bprevious<CR>", vim.tbl_extend("force", opts, { desc
 keymap("n", "<leader>bd", ":bdelete<CR>", vim.tbl_extend("force", opts, { desc = "Delete Buffer" }))
 keymap("n", "<leader>bl", ":buffers<CR>", vim.tbl_extend("force", opts, { desc = "List Buffers" }))
 
--- Formatting
+-- Formatting & Imports (JetBrains-style Ctrl+Alt+L / Ctrl+Alt+O)
 keymap({ "n", "v", "i" }, "<C-M-l>", function()
     require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format Buffer" })
+keymap({ "n", "v", "i" }, "<C-M-o>", function()
+    vim.lsp.buf.code_action({
+        context = { only = { "source.organizeImports" }, diagnostics = {} },
+        apply = true,
+    })
+end, { desc = "Organize Imports" })
 
 -- Search and replace
 keymap("n", "<leader>sr", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], vim.tbl_extend("force", opts, { desc = "Search & Replace Word" }))

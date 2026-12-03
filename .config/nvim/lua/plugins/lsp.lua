@@ -71,20 +71,22 @@ return {
         }
         vim.lsp.enable("ruff")
 
-        -- Python: Pyright (navigation only, type checking off to avoid numpy/library noise)
-        vim.lsp.config.pyright = {
+        -- Python: basedpyright (navigation + auto-import completions, type checking off to avoid numpy/library noise)
+        vim.lsp.config.basedpyright = {
             capabilities = capabilities,
             settings = {
-                python = {
+                basedpyright = {
                     analysis = {
                         autoSearchPaths = true,
+                        autoImportCompletions = true,
+                        useLibraryCodeForTypes = false,
                         diagnosticMode = "openFilesOnly",
                         typeCheckingMode = "off",
                     },
                 },
             },
         }
-        vim.lsp.enable("pyright")
+        vim.lsp.enable("basedpyright")
 
         -- TypeScript
         vim.lsp.config.ts_ls = {
